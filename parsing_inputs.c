@@ -1,10 +1,29 @@
 
 #include <unistd.h>
 
-//Check_if digit
+// Check_if digit
+int check_digit(char digit)
+{
+    if (digit >= '0' && digit <= '9')
+        return (1);
+    return (0);
+}
 
 // check if valid_number
-
+int valid_number(char *number)
+{
+    int i;
+    i = 0;
+    while (number[i])
+    {
+        if (!check_digit(number[i]))
+        {
+            return (1);
+        }
+        i++;
+    }
+    return (0);
+}
 // main method
 int main(int argc, char **argv)
 {
@@ -17,7 +36,8 @@ int main(int argc, char **argv)
     {
         while (argv[1][i])
         {
-            write(1, &argv[1][i], 1);
+            if (!valid_number(&argv[1][i]))
+                write(1, &argv[1][i], 1);
             i++;
         }
     }
