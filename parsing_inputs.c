@@ -14,6 +14,10 @@ int valid_number(char *number)
 {
     int i;
     i = 0;
+    if (number[i] == '-' || number[i] == '+')
+    {
+        i++;
+    }
     while (number[i])
     {
         if (!check_digit(number[i]))
@@ -23,6 +27,24 @@ int valid_number(char *number)
         i++;
     }
     return (0);
+}
+
+int has_duplicate(int num, int size)
+{
+    int i;
+    int j;
+
+    i = 0;
+    while (i > 0)
+    {
+        j = 0;
+        while (s[j])
+        {
+            if (s[j] )
+        }
+
+        i++;
+    }
 }
 // main method
 int main(int argc, char **argv)
