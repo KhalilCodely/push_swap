@@ -1,4 +1,4 @@
-#include "parsing_inputs.h"
+#include "parsing.h"
 
 static char	*copy_word(char const *s, int start, int len)
 {
@@ -34,17 +34,19 @@ static int	count_words(char const *str, char sep)
 	return (word);
 }
 
-static void	freememory(char **s, int wordsnumber)
+void	free_split(char **s)
 {
-	int	i;
+    int i;
 
-	i = 0;
-	while (i < wordsnumber)
-	{
-		free(s[i]);
-		i++;
-	}
-	free(s);
+    i = 0;
+    if (!s)
+        return ;
+    while (s[i])
+    {
+        free(s[i]);
+        i++;
+    }
+    free(s);
 }
 
 static char	**fill_words(char const *s, char **res, char sep)
@@ -67,7 +69,7 @@ static char	**fill_words(char const *s, char **res, char sep)
 		res[j] = copy_word(s, k, i - k);
 		if (!res[j])
 		{
-			freememory(res, j);
+			free_split(res);
 			return (NULL);
 		}
 		j++;

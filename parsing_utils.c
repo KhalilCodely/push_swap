@@ -1,5 +1,5 @@
 
-#include "parsing_inputs.h"
+#include "parsing.h"
 
 int check_digit(char digit)
 {

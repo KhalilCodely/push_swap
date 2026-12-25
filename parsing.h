@@ -1,5 +1,5 @@
-#ifndef PARSING_INPUTS_H
-# define PARSING_INPUTS_H
+#ifndef PARSING_H
+# define PARSING_H
 
 # include <limits.h>
 # include <stdlib.h>
@@ -10,5 +10,7 @@ int		valid_number(char *str);
 long	ps_atoi(char *s);
 int		has_duplicate(int *num, int size);
 char	**ps_split(char *s, char c);
+void	free_split(char **s);
+void	error_exit(int *nums, char **pieces);
 
 #endif
