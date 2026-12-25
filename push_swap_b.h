@@ -1,0 +1,87 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap_b.h                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bel-mort <bel-mort@student.42beirut.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/23 19:12:33 by bel-mort          #+#    #+#             */
+/*   Updated: 2026/12/25 13:23:21 by bel-mort         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_B_H
+# define PUSH_SWAP_B_H
+
+# include <stdlib.h>
+# include <limits.h>
+# include <unistd.h>
+# include <stdio.h>
+
+typedef enum e_op
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR,
+	OP_COUNT
+}	t_op;
+
+typedef struct s_stack
+{
+	int				value;
+	int				index;
+	struct s_stack	*next;
+	struct s_stack	*prev;
+}	t_stack;
+
+typedef struct s_ps
+{
+	t_stack	*a;
+	t_stack	*b;
+	int		count[OP_COUNT];
+	int		strategy;
+	int		bench;
+	double	disorder;
+}	t_ps;
+
+t_stack	*stack_new(int value);
+int		stack_size(t_stack *stk);
+void	stack_add_back(t_stack **stk, t_stack *new);
+void	stack_free(t_stack **stk);
+t_stack	*stack_tail(t_stack *stk);
+int		is_sorted(t_stack *stk);
+int		op_swap(t_stack *stk);
+int		op_push(t_stack **src, t_stack **dst);
+int		op_rotate(t_stack **stk);
+int		op_reverse_rotate(t_stack **stk);
+void	sa(t_ps *ps);
+void	sb(t_ps *ps);
+void	ss(t_ps *ps);
+void	pa(t_ps *ps);
+void	pb(t_ps *ps);
+void	ra(t_ps *ps);
+void	rb(t_ps *ps);
+void	rr(t_ps *ps);
+void	rra(t_ps *ps);
+void	rrb(t_ps *ps);
+void	rrr(t_ps *ps);
+void	move_to_top(t_ps *ps, int pos);
+int		find_min_pos(t_stack *stk);
+void	sort_two(t_ps *ps);
+void	sort_three(t_ps *ps);
+void	sort_simple(t_ps *ps);
+
+void    stack_printer(t_stack **stk);
+
+int		ft_atoi(const char *nptr);
+void	ft_bzero(void *s, size_t n);
+
+#endif
