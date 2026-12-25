@@ -18,7 +18,7 @@ static char	*copy_word(char const *s, int start, int len)
 	return (word);
 }
 
-static int	count_words(char const *str, char sep)
+int	count_words(char const *str, char sep)
 {
 	int	i;
 	int	word;
