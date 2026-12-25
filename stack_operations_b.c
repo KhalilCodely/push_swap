@@ -6,7 +6,7 @@
 /*   By: bel-mort <bel-mort@student.42beirut.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 19:20:20 by bel-mort          #+#    #+#             */
-/*   Updated: 2026/12/24 17:58:37 by bel-mort         ###   ########.fr       */
+/*   Updated: 2026/12/25 13:34:38 by bel-mort         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -289,7 +289,163 @@ void	sort_two(t_ps *ps)
 }
 
 void	sort_three(t_ps *ps)
-{	//write void sort_three(t_ps *ps) next using the two-step largest-to-bottom pattern (ra/rra, then sa)?
+{
+	int	v1;
+	int	v2;
+	int v3;
+
+	v1 = ps->a->value;
+	v2 = ps->a->next->value;
+	v3 = ps->a->next->next->value;
+	if (v1 > v2 && v1 > v3)
+		ra(ps);
+	else if (v2 > v1 && v2 > v3)
+		rra(ps);
 	if (ps->a->value > ps->a->next->value)
 		sa(ps);
 }
+
+int	find_min_pos(t_stack *stk)
+{
+	int		min_val;
+	int		min_pos;
+	int		i;
+	t_stack	*temp;
+
+	if (!stk)
+		return (-1);
+	temp = stk;
+	min_val = temp->value;
+	min_pos = 0;
+	i = 0;
+	while (temp)
+	{
+		if (temp->value < min_val)
+		{
+			min_val = temp->value;
+			min_pos = i;
+		}
+		temp = temp->next;
+		i++;
+	}
+	return (min_pos);
+}
+
+void	move_to_top(t_ps *ps, int pos)
+{
+	int	i;
+	int	size;
+
+	i = 0;
+	size = stack_size(ps->a);
+	if (pos < 0 || pos >= size)
+		return ;
+	if (pos <= size / 2)
+	{
+		while (i < pos)
+		{
+			ra(ps);
+			i++;
+		}
+	}
+	else
+	{
+		while (i < size - pos)
+		{
+			rra(ps);
+			i++;
+		}
+	}
+}
+
+void	sort_simple(t_ps *ps)
+{
+	int	size;
+
+	size = stack_size(ps->a);
+	while (size > 3 && !is_sorted(ps->a))
+	{
+		move_to_top(ps, find_min_pos(ps->a));
+		pb(ps);
+		size--;
+	}
+	if (!is_sorted(ps->a))
+	{
+		if (size == 3)
+			sort_three(ps);
+		else if (size == 2)
+			sort_two(ps);
+	}
+	while (ps->b)
+		pa(ps);
+}
+
+int	ft_atoi(const char *nptr)
+{
+	int		i;
+	long	return_int;
+	int		sign;
+	int		digit;
+
+	i = 0;
+	sign = 1;
+	return_int = 0;
+	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
+		i++;
+	if (nptr[i] == '-' || nptr[i] == '+')
+	{
+		if (nptr[i] == '-')
+			sign *= -1;
+		i++;
+	}
+	while (nptr[i] >= '0' && nptr[i] <= '9')
+	{
+		digit = nptr[i] - '0';
+		return_int = return_int * 10 + digit;
+		i++;
+	}
+	return (return_int * sign);
+}
+
+void	ft_bzero(void *s, size_t n)
+{
+	unsigned char	*p;
+	size_t			i;
+
+	p = (unsigned char *)s;
+	i = 0;
+	while (i < n)
+	{
+		p[i] = 0;
+		i++;
+	}
+}
+
+
+double compute_disorder(t_stack *a)
+{
+	int		mistakes;
+	int		total_pairs;
+	t_stack	*a1;
+	t_stack	*a2;
+
+	if (!a || !a->next)
+		return (0.0);
+	mistakes = 0;
+	total_pairs = 0;
+	a1 = a;
+	while (a1)
+	{
+		a2 = a1->next;
+		while (a2)
+		{
+			total_pairs += 1;
+			if (a1->value > a2->value)
+				mistakes += 1;
+			a2 = a2->next;
+		}
+		a1 = a1->next;
+	}
+	return ((double)mistakes / total_pairs);
+}
+

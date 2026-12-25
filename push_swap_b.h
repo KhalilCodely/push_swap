@@ -6,12 +6,17 @@
 /*   By: bel-mort <bel-mort@student.42beirut.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 19:12:33 by bel-mort          #+#    #+#             */
-/*   Updated: 2026/12/24 17:47:15 by bel-mort         ###   ########.fr       */
+/*   Updated: 2026/12/25 13:23:21 by bel-mort         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
-#include <limits.h>
+#ifndef PUSH_SWAP_B_H
+# define PUSH_SWAP_B_H
+
+# include <stdlib.h>
+# include <limits.h>
+# include <unistd.h>
+# include <stdio.h>
 
 typedef enum e_op
 {
@@ -68,3 +73,15 @@ void	rr(t_ps *ps);
 void	rra(t_ps *ps);
 void	rrb(t_ps *ps);
 void	rrr(t_ps *ps);
+void	move_to_top(t_ps *ps, int pos);
+int		find_min_pos(t_stack *stk);
+void	sort_two(t_ps *ps);
+void	sort_three(t_ps *ps);
+void	sort_simple(t_ps *ps);
+
+void    stack_printer(t_stack **stk);
+
+int		ft_atoi(const char *nptr);
+void	ft_bzero(void *s, size_t n);
+
+#endif
