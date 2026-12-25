@@ -1,7 +1,6 @@
 
-#include <unistd.h>
+#include "parsing_inputs.h"
 
-// Check_if digit
 int check_digit(char digit)
 {
     if (digit >= '0' && digit <= '9')
@@ -10,57 +9,70 @@ int check_digit(char digit)
 }
 
 // check if valid_number
-int valid_number(char *number)
+int valid_number(char *str)
 {
     int i;
     i = 0;
-    if (number[i] == '-' || number[i] == '+')
+    if (str[i] == '-' || str[i] == '+')
     {
-        i++;
+       i++;
     }
-    while (number[i])
+    if (str[i] == '\0')
+        return (0);
+    while (str[i])
     {
-        if (!check_digit(number[i]))
+        if (!check_digit(str[i]))
         {
-            return (1);
+            return (0);
         }
         i++;
     }
-    return (0);
+    return (1);
 }
 
-int has_duplicate(int num, int size)
+long	ps_atoi(char *s)
 {
-    int i;
-    int j;
+	int		i;
+	long	result;
+	int		sign;
 
-    i = 0;
-    while (i > 0)
-    {
-        j = 0;
-        while (s[j])
-        {
-            if (s[j] )
-        }
+	i = 0;
+	sign = 1;
+	result = 0;
+	if (s[i] == '-' || s[i] == '+')
+	{
+		if (s[i] == '-')
+			sign = -sign;
+		i++;
+	}
+	while (s[i] >= '0' && s[i] <= '9')
+	{
+		result = (result * 10) + (s[i] - '0');
+		if (result * sign > INT_MAX || result * sign < INT_MIN)
+			return (result * sign);
+		i++;
 
-        i++;
-    }
+	}
+	return (result * sign);
 }
-// main method
-int main(int argc, char **argv)
+
+int	has_duplicate(int *num, int size)
 {
     int i;
-    int k;
-
-    i = 0;
-    k = 0;
-    if (argc == 2)
-    {
-        while (argv[1][i])
-        {
-            if (!valid_number(&argv[1][i]))
-                write(1, &argv[1][i], 1);
-            i++;
-        }
-    }
+	int j;
+	i = 0;
+	while (i < size)
+	{
+		j = i + 1;
+		while (j < size)
+		{
+			if (num[i] == num[j])
+			{
+				return (1);
+			}
+			j++;
+		}
+		i++;
+	}
+	return (0);
 }
