@@ -17,5 +17,6 @@ static int count_numbers(int argc, char **argv)
 
 int	*check_parsing(int argc, char **argv, int *size)
 {
-    
+	*size = count_numbers(argc, argv);
+	return (NULL);
 }
