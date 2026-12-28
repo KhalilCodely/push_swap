@@ -1,4 +1,16 @@
-#include "parsing.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                      :::      ::::::::     */
+/*   ps_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kal-yous <kal-yous@student.42beirut.com>   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/28 12:00:00 by kal-yous        #+#    #+#               */
+/*   Updated: 2026/12/28 12:00:00 by kal-yous       ###   ########.fr         */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
 
 static char	*copy_word(char const *s, int start, int len)
 {
@@ -36,17 +48,17 @@ int	count_words(char const *str, char sep)
 
 void	free_split(char **s)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    if (!s)
-        return ;
-    while (s[i])
-    {
-        free(s[i]);
-        i++;
-    }
-    free(s);
+	i = 0;
+	if (!s)
+		return ;
+	while (s[i])
+	{
+		free(s[i]);
+		i++;
+	}
+	free(s);
 }
 
 static char	**fill_words(char const *s, char **res, char sep)

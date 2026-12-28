@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap_b.h                                      :+:      :+:    :+:   */
+/*                                                      :::      ::::::::     */
+/*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bel-mort <bel-mort@student.42beirut.com    +#+  +:+       +#+        */
+/*   By: kal-yous <kal-yous@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/23 19:12:33 by bel-mort          #+#    #+#             */
-/*   Updated: 2026/12/25 13:23:21 by bel-mort         ###   ########.fr       */
+/*   Created: 2026/12/28 12:00:00 by kal-yous        #+#    #+#               */
+/*   Updated: 2026/12/28 12:00:00 by kal-yous       ###   ########.fr         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSH_SWAP_B_H
-# define PUSH_SWAP_B_H
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
 # include <stdlib.h>
 # include <limits.h>
@@ -52,12 +52,28 @@ typedef struct s_ps
 	double	disorder;
 }	t_ps;
 
+/* parsing */
+int		*check_parsing(int argc, char **argv, int *size);
+int		check_digit(char digit);
+int		valid_number(char *str);
+long	ps_atoi(char *s);
+int		has_duplicate(int *num, int size);
+int		count_words(char const *str, char sep);
+char	**ps_split(char *s, char c);
+void	free_split(char **s);
+void	error_exit(int *nums, char **pieces);
+
+/* stack */
 t_stack	*stack_new(int value);
 int		stack_size(t_stack *stk);
 void	stack_add_back(t_stack **stk, t_stack *new);
 void	stack_free(t_stack **stk);
 t_stack	*stack_tail(t_stack *stk);
 int		is_sorted(t_stack *stk);
+void	assign_ranks(t_stack *stk);
+int		find_min_pos(t_stack *stk);
+
+/* operations */
 int		op_swap(t_stack *stk);
 int		op_push(t_stack **src, t_stack **dst);
 int		op_rotate(t_stack **stk);
@@ -73,15 +89,17 @@ void	rr(t_ps *ps);
 void	rra(t_ps *ps);
 void	rrb(t_ps *ps);
 void	rrr(t_ps *ps);
+
+/* sorting */
+double	compute_disorder(t_stack *a);
 void	move_to_top(t_ps *ps, int pos);
-int		find_min_pos(t_stack *stk);
 void	sort_two(t_ps *ps);
 void	sort_three(t_ps *ps);
 void	sort_simple(t_ps *ps);
 
-void    stack_printer(t_stack **stk);
-
+/* utils */
 int		ft_atoi(const char *nptr);
 void	ft_bzero(void *s, size_t n);
+void	stack_printer(t_stack **stk);
 
 #endif
