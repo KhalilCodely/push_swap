@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                      :::      ::::::::     */
+/*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kal-yous <kal-yous@student.42beirut.com>   +#+  +:+       +#+        */
+/*   By: kal-yous <kal-yous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/28 12:00:00 by kal-yous        #+#    #+#               */
-/*   Updated: 2026/12/28 12:00:00 by kal-yous       ###   ########.fr         */
+/*   Created: 2026/12/28 12:00:00 by kal-yous          #+#    #+#             */
+/*   Updated: 2026/12/28 21:59:10 by kal-yous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,14 @@ typedef enum e_op
 	RRR,
 	OP_COUNT
 }	t_op;
+
+typedef enum e_strategy
+{
+	ADAPTIVE,
+	SIMPLE,
+	MEDIUM,
+	COMPLEX
+}	t_strategy;
 
 typedef struct s_stack
 {
@@ -62,6 +70,8 @@ int		count_words(char const *str, char sep);
 char	**ps_split(char *s, char c);
 void	free_split(char **s);
 void	error_exit(int *nums, char **pieces);
+void parse_flag(t_ps *ps, char *s);
+int is_flag(char *s);
 
 /* stack */
 t_stack	*stack_new(int value);
