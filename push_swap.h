@@ -70,8 +70,10 @@ int		count_words(char const *str, char sep);
 char	**ps_split(char *s, char c);
 void	free_split(char **s);
 void	error_exit(int *nums, char **pieces);
-void parse_flag(t_ps *ps, char *s);
-int is_flag(char *s);
+int		validate_args(int argc, char **argv);
+void	fill_number(int argc, char **argv, int *num);
+void	parse_flag(t_ps *ps, char *s);
+int		is_flag(char *s);
 
 /* stack */
 t_stack	*stack_new(int value);

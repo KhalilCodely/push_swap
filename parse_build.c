@@ -6,7 +6,7 @@
 /*   By: kal-yous <kal-yous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 12:00:00 by kal-yous          #+#    #+#             */
-/*   Updated: 2026/12/29 22:06:02 by kal-yous         ###   ########.fr       */
+/*   Updated: 2026/12/30 20:16:40 by kal-yous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,4 +56,31 @@ int validate_args(int argc, char **argv)
     }
     return (1);
     
+}
+
+void	fill_number(int argc, char **argv, int *num)
+{
+	int		i;
+	int		index;
+	int		k;
+	char	**pieces;
+
+	i = 1;
+	index = 0;
+	while (i < argc)
+	{
+		if (!is_flag(argv[i]))
+		{
+			pieces = ps_split(argv[i], ' ');
+			k = 0;
+			while (pieces[k])
+			{
+				num[index] = ps_atoi(pieces[k]);
+				index++;
+				k++;
+			}
+			free_split(pieces);
+		}
+		i++;
+	}
 }

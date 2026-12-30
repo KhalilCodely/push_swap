@@ -106,7 +106,7 @@ operations → O(n²). Extra memory: O(1).
 | Simple sort | ✅ |
 | Disorder | ✅ written, not called yet |
 | Parsing | 🟡 helpers done, not connected to `main` |
-| Flags | ❌ |
+| Flags | ✅ |
 | Medium / Complex / Adaptive | ❌ |
 | Bench | ❌ |
 | README | 🟡 skeleton |

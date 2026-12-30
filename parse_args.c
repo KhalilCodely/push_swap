@@ -30,20 +30,18 @@ static int count_numbers(int argc, char **argv)
 	return (count);
 }
 
-int *check_parsing(int argc, char **argv, int *size)
+int	*check_parsing(int argc, char **argv, int *size)
 {
+	int	*num;
+
 	if (!validate_args(argc, argv))
 		error_exit(NULL, NULL);
-	int *num;
-
 	*size = count_numbers(argc, argv);
 	num = malloc(sizeof(int) * (*size));
 	if (!num)
 		error_exit(num, NULL);
 	fill_number(argc, argv, num);
 	if (has_duplicate(num, *size))
-	{
-		error_exit(num , NULL);
-	}
-	return num;
+		error_exit(num, NULL);
+	return (num);
 }
