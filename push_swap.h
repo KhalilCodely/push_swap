@@ -61,17 +61,17 @@ typedef struct s_ps
 }	t_ps;
 
 /* parsing */
-int		*check_parsing(int argc, char **argv, int *size);
+void	check_parsing(int argc, char **argv, t_stack **a);
 int		check_digit(char digit);
 int		valid_number(char *str);
 long	ps_atoi(char *s);
-int		has_duplicate(int *num, int size);
+int		has_duplicate(t_stack *a);
 int		count_words(char const *str, char sep);
 char	**ps_split(char *s, char c);
 void	free_split(char **s);
 void	error_exit(int *nums, char **pieces);
 int		validate_args(int argc, char **argv);
-void	fill_number(int argc, char **argv, int *num);
+int		fill_number(int argc, char **argv, t_stack **a);
 void	parse_flag(t_ps *ps, char *s);
 int		is_flag(char *s);
 
@@ -108,6 +108,10 @@ void	move_to_top(t_ps *ps, int pos);
 void	sort_two(t_ps *ps);
 void	sort_three(t_ps *ps);
 void	sort_simple(t_ps *ps);
+void	sort_medium(t_ps *ps);
+void	sort_complex(t_ps *ps);
+void	sort_adaptive(t_ps *ps);
+void	run_strategy(t_ps *ps);
 
 /* utils */
 int		ft_atoi(const char *nptr);

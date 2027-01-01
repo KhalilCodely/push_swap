@@ -18,7 +18,8 @@ The project contains four sorting strategies, chosen at runtime:
 | `--complex` | Radix sort (LSD, on ranks) | O(n log n) |
 | `--adaptive` (default) | Picks a method from the measured *disorder* | depends on disorder |
 
-> TODO: check this table against the final code.
+> TODO: check this table against the final code. Today the flags are read, but
+> only the simple sort exists, so every flag runs it.
 
 ## Instructions
 
@@ -35,11 +36,37 @@ Usage:
 ./push_swap 2 1 3 6 5 8
 ./push_swap "2 1 3 6 5 8"
 ./push_swap --complex 4 67 3 87 23
-./push_swap --bench $(shuf -i 0-9999 -n 500) 2> bench.txt | ./checker_linux $(cat bench.txt)
+./push_swap --bench --medium "3 1" 2        # flags and quoted lists can be mixed
+
+ARG=$(shuf -i 0-9999 -n 500)
+./push_swap $ARG | ./checker_linux $ARG     # checker provided with the subject
+./push_swap --bench $ARG 2> bench.txt | ./checker_linux $ARG
 ```
 
-Errors (non-integer, out of `int` range, duplicates) print `Error\n` on stderr.
-With no arguments, the program prints nothing.
+Errors print `Error\n` on stderr: anything that is not an integer (`abc`, `--foo`),
+an empty argument (`""`, `" "`), a number outside the `int` range, or a duplicate
+(compared as numbers, so `3 +3` is one). With no arguments, the program prints
+nothing. If several strategy flags are given, the last one wins.
+
+## Parsing
+
+`main` first reads the flags (`is_flag`, `parse_flag`) into `strategy` and
+`bench`, then calls `check_parsing`, which works in three steps:
+
+| Step | Function | What it does | On failure |
+|---|---|---|---|
+| 1. Check the text | `validate_args` | Splits each argument on spaces and checks every piece: at least one piece, digits with an optional sign, inside the `int` range. Stores nothing. | `Error` |
+| 2. Fill the stack | `fill_number` | Splits again and adds one node per number to the back of `a`, so the first argument is the top. | `stack_free`, `Error` |
+| 3. Look for duplicates | `has_duplicate` | Compares every pair of nodes in `a`. | `stack_free`, `Error` |
+
+Why this design:
+
+- **The numbers go straight into the stack**, with no temporary array. The list
+  grows one node at a time, so they don't have to be counted first.
+- **The text is checked before anything is stored**, so bad input leaves no nodes
+  to free. The price is splitting each argument twice.
+- **Duplicates are checked last**, because `3 "1 3"` is two separate arguments:
+  the numbers are only all together once they are in the stack.
 
 ## Algorithms
 
@@ -74,7 +101,7 @@ operations → O(n²). Extra memory: O(1).
 
 | Learner | Done |
 |---|---|
-| kal-yous | Argument parsing helpers (`ps_split`, `valid_number`, `ps_atoi`, `has_duplicate`, `error_exit`) |
+| kal-yous | Argument parsing (`ps_split`, `valid_number`, `ps_atoi`, `validate_args`, `fill_number`, `has_duplicate`, `check_parsing`, `error_exit`) and the flags (`is_flag`, `parse_flag`) |
 | bel-mort | Stack structure, the 11 operations, `sort_two/three`, simple sort, `compute_disorder`, `assign_ranks` |
 
 > TODO: update this table at the end.
@@ -88,10 +115,14 @@ operations → O(n²). Extra memory: O(1).
 - > TODO: add what you actually used
 
 ### Use of AI
-- Claude (Claude Code) was used to reorganize the existing code into files that
-  respect the Norm (max 5 functions per file, formatting, merged header), to
-  write the Makefile, and to draft the project plan below.
-- > TODO: add any other use, and for which part
+Claude (Claude Code) was used for:
+- **Learning:** explaining concepts (pointers, `malloc`/`free`, linked lists,
+  Big-O) and reviewing our code. kal-yous wrote the flags, `check_pieces`,
+  `validate_args`, `add_pieces` and `check_parsing` with this help.
+- **Code:** it wrote or corrected `fill_number`, `has_duplicate`, the flag loop
+  in `main`, the `t_strategy` enum, `run_strategy` and the temporary sort stubs.
+- **Project setup:** splitting the code into files, the Makefile, Norm
+  formatting, tests, the PDFs in `docs/` and parts of this README.
 
 ---
 
@@ -105,8 +136,8 @@ operations → O(n²). Extra memory: O(1).
 | Stack + 11 operations | ✅ |
 | Simple sort | ✅ |
 | Disorder | ✅ written, not called yet |
-| Parsing | 🟡 helpers done, not connected to `main` |
-| Flags | ✅ |
+| Parsing | ✅ connected to `main`, tested, no leaks |
+| Flags | 🟡 read into `t_ps`, no effect until `run_strategy` exists |
 | Medium / Complex / Adaptive | ❌ |
 | Bench | ❌ |
 | README | 🟡 skeleton |
@@ -121,10 +152,12 @@ are suggestions: rename them as you like, but keep the header in sync.
 
 | File | Functions | Author |
 |---|---|---|
-| `push_swap.h` | types `t_op`, `t_stack`, `t_ps` + all prototypes | both |
-| `main.c` | `stack_printer` (debug, **delete before submit**: uses `printf`), `main` | bel-mort |
+| `push_swap.h` | types `t_op`, `t_strategy`, `t_stack`, `t_ps` + all prototypes | both |
+| `main.c` | `stack_printer` (debug, **delete before submit**: uses `printf`), `main` | both |
 | `error.c` | `error_exit` | kal-yous |
-| `parse_args.c` | `count_numbers` (static), `check_parsing` (**unfinished**: returns NULL) | kal-yous |
+| `flags.c` | `ps_strcmp` (static), `is_flag`, `parse_flag` | kal-yous |
+| `parse_args.c` | `check_parsing` | kal-yous |
+| `parse_build.c` | `check_pieces` (static), `validate_args`, `add_pieces` (static), `fill_number` | kal-yous |
 | `parse_utils.c` | `check_digit`, `valid_number`, `ps_atoi`, `has_duplicate` | kal-yous |
 | `ps_split.c` | `copy_word`, `count_words`, `free_split`, `fill_words`, `ps_split` | kal-yous |
 | `stack_utils.c` | `stack_new`, `stack_size`, `stack_add_back`, `stack_free`, `stack_tail` | bel-mort |
@@ -136,14 +169,12 @@ are suggestions: rename them as you like, but keep the header in sync.
 | `sort_small.c` | `sort_two`, `sort_three`, `move_to_top` (room for 2 more, e.g. `sort_five`) | bel-mort |
 | `sort_simple.c` | `sort_simple` | bel-mort |
 | `disorder.c` | `compute_disorder` | bel-mort |
-| `libft_utils.c` | `ft_atoi`, `ft_bzero` | bel-mort |
+| `libft_utils.c` | `ft_atoi` (no longer used: can be deleted), `ft_bzero` | bel-mort |
 
 #### To write (files exist, empty)
 
 | File | Suggested functions | What it does |
 |---|---|---|
-| `parse_build.c` | `fill_numbers`, `build_stack` | Split every `argv` with `ps_split`, check each piece with `valid_number` + `ps_atoi` (range), store in an `int *`; then turn the array into stack `a`. On any error → `error_exit`. Finish `check_parsing` so it uses these and `has_duplicate`. Note: `""` and `" "` must be errors. |
-| `flags.c` | `is_flag`, `parse_flag` | Recognise `--simple --medium --complex --adaptive --bench`, set `ps->strategy` / `ps->bench`. Parsing must **skip** flags (also in `count_numbers`). |
 | `strategy.c` | `run_strategy`, `strategy_name`, `strategy_complexity` | Call the right sort from `ps->strategy`; give the name and class strings for bench. |
 | `sort_complex.c` | `get_max_bits`, `sort_complex` | Radix (LSD) on `index` (from `assign_ranks`): for each bit, `pb` if bit is 0 else `ra`, then `pa` all. |
 | `sort_medium.c` | `sort_medium`, `push_chunks`, `push_back_sorted` | Split ranks into ~√n chunks, push chunk by chunk to `b`, then bring back the max of `b` each time. |
@@ -165,23 +196,23 @@ are suggestions: rename them as you like, but keep the header in sync.
 A `bonus` rule must be added to the Makefile when this part starts.
 
 #### Header changes still needed
-- Strategy constants (e.g. an enum `ADAPTIVE, SIMPLE, MEDIUM, COMPLEX`) for `ps->strategy`.
 - Prototypes of every new function.
 - Remove `stack_printer` and `#include <stdio.h>` at the end.
+- Optional: `error_exit` no longer needs its `int *nums` parameter (always `NULL` now).
 
 ### Proposed split of the remaining work
 
 | kal-yous | bel-mort |
 |---|---|
-| `parse_build.c` + finish `check_parsing`, connect in `main` | `sort_complex.c` (radix) |
-| `flags.c`, `strategy.c` | `sort_medium.c`, `sort_medium_utils.c` |
+| `strategy.c` (`run_strategy`) | `sort_complex.c` (radix) |
+| `main`: stop if already sorted, then disorder, ranks, `run_strategy` | `sort_medium.c`, `sort_medium_utils.c` |
 | `bench.c`, `bench_utils.c` | `sort_adaptive.c`, `sort_low_disorder.c` |
 | Bonus checker (if mandatory is perfect) | `sort_five` for small inputs |
 | **Both:** tests (errors, 100 / 500 random, sorted input), README algorithms part, defense prep: each must be able to explain every file | |
 
 ### Suggested order
-1. Parsing + connect in `main` (everything depends on it)
-2. Flags + `strategy.c`
+1. ~~Parsing and flags, connected in `main`~~ ✅
+2. `strategy.c` + finish `main` (**next**)
 3. Complex (radix): passes 500 numbers
 4. Medium (chunks)
 5. Adaptive + low disorder
@@ -194,5 +225,5 @@ A `bonus` rule must be added to the Makefile when this part starts.
 | 100 | < 2000 | < 1500 | < 700 |
 | 500 | < 12000 | < 8000 | < 5500 |
 
-Current simple sort: 100 → ~1490 ops, 500 → ~33000 ops (fails, so adaptive must
+Current simple sort: 100 → ~1450 ops, 500 → ~32000 ops (fails, so adaptive must
 use medium/complex on random input).

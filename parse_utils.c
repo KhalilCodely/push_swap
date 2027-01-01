@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                      :::      ::::::::     */
+/*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kal-yous <kal-yous@student.42beirut.com>   +#+  +:+       +#+        */
+/*   By: kal-yous <kal-yous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/28 12:00:00 by kal-yous        #+#    #+#               */
-/*   Updated: 2026/12/28 12:00:00 by kal-yous       ###   ########.fr         */
+/*   Created: 2026/12/28 12:00:00 by kal-yous          #+#    #+#             */
+/*   Updated: 2027/01/01 20:33:29 by kal-yous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,22 +62,22 @@ long	ps_atoi(char *s)
 	return (result * sign);
 }
 
-int	has_duplicate(int *num, int size)
+int	has_duplicate(t_stack *a)
 {
-	int	i;
-	int	j;
+	t_stack	*first;
+	t_stack	*second;
 
-	i = 0;
-	while (i < size)
+	first = a;
+	while (first)
 	{
-		j = i + 1;
-		while (j < size)
+		second = first->next;
+		while (second)
 		{
-			if (num[i] == num[j])
+			if (first->value == second->value)
 				return (1);
-			j++;
+			second = second->next;
 		}
-		i++;
+		first = first->next;
 	}
 	return (0);
 }
